@@ -1,13 +1,71 @@
 ---
-import Welcome from '../components/Welcome.astro'
-import Layout from '../layouts/Layout.astro'
-import InfoCard from '@/components/InfoCard.astro'
+import Layout from "../layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import Card from "@/components/Card.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const mainPosts = [
+  {
+    href: "#",
+    title: "Diseñé un kit de componentes minimalistas para blogs de Astro",
+    author: "Maicol Dev",
+    avatar: "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&q=80&w=400",
+    excerpt:
+      "Decisiones de spacing, tipografías y cómo organicé mi carpeta de componentes para reusar todo en segundos.",
+    date: "10/02/2026",
+    readingTime: "5 min"
+  },
+  {
+    href: "#",
+    title: "Del wireframe al deployment: una landing hecha en una tarde",
+    author: "Maicol Dev",
+    avatar: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=400",
+    excerpt:
+      "Repaso rápido de cómo estructuro contenido, defino tokens en Tailwind y publico en Vercel sin drama.",
+    date: "02/02/2026",
+    readingTime: "9 min"
+  },
+  {
+    href: "#",
+    title: "Notas de performance: islands selectivos y streaming",
+    author: "Maicol Dev",
+    avatar: "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&q=80&w=400",
+    excerpt:
+      "Pequeños ajustes que mantuvieron mi blog por debajo de los 20KB de JS en la carga inicial.",
+    date: "24/01/2026",
+    readingTime: "6 min"
+  }
+];
 ---
 
 <Layout>
-  <Welcome />
-  <InfoCard />
+  <main class="bg-slate-50">
+    <Hero />
+
+    <section id="posts" class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Últimas notas</p>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 class="text-3xl font-semibold tracking-tight text-slate-900">Con calma y consistencia</h2>
+          <a
+            href="#"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 transition hover:text-slate-600"
+          >
+            Ver todas
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M3 12h18" />
+            </svg>
+          </a>
+        </div>
+        <p class="text-base text-slate-600">
+          Ideas condensadas para seguir iterando tus proyectos personales y aprender en público.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {mainPosts.map((post) => (
+          <Card {...post} />
+        ))}
+      </div>
+    </section>
+  </main>
 </Layout>
