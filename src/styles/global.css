@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 @import "tw-animate-css";
+@import "@fontsource-variable/figtree"; 
+
+:root {
+    --font-family: 'Figtree Variable', sans-serif;
+}
+
+* {
+    font-family: var(--font-family);
+}
 
 @custom-variant dark (&:is(.dark *));
 
